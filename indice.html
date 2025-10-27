@@ -1,0 +1,136 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<title>Reporte - Reporte MIP (Óptimo lexicográfico)</title>
+<style>
+body {font-family:Segoe UI, Arial, sans-serif;background:#f6f8fb;margin:0}
+.container{max-width:1200px;margin:0 auto;padding:20px}
+.card{background:#fff;margin:16px 0;padding:20px;border-radius:14px;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+</style>
+<style>
+.kpi{display:grid;gap:22px}
+@media(min-width:720px){.kpi{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1024px){.kpi{grid-template-columns:repeat(5,1fr)}}
+.kpi .item{border-radius:18px;background:#fff;box-shadow:0 10px 30px rgba(16,24,40,.06), 0 2px 6px rgba(16,24,40,.04);
+           padding:28px 18px;text-align:center;border:1px solid #eef1f6}
+.kpi .value{font-weight:800;font-size:2.4rem;line-height:1;margin-bottom:6px}
+.kpi .label{font-size:.95rem;color:#637083}
+.kpi .blue .value{color:#2D7EF7}
+.kpi .orange .value{color:#EF7C2B}
+.kpi .green .value{color:#25B26E}
+.kpi .slate .value{color:#475467}
+.kpi .black .value{color:#111827}
+.badge-ok{color:#2ecc71;font-weight:bold}
+.badge-warn{color:#e74c3c;font-weight:bold}
+</style>
+</head><body><div class="container">
+<div class="card"><h1 style="margin:0">Reporte MIP (Óptimo lexicográfico)</h1>
+<p style="margin:.25rem 0">Generado: 27/10/2025 11:09</p>
+<p style="margin:.25rem 0"><strong>Método:</strong> MIP (Fase 1: min #vehículos; Fase 2: min distancia)</p>
+<p style="margin:.25rem 0"><em>Modelo Pyomo + Gurobi; matrices con fallback puntual de autopistas.</em></p>
+<p style="margin:.25rem 0"><em>Tiempos ×1.55</em></p>
+<div class='card'><h2 style='margin-top:0'>Tiempos de ejecución</h2><p><strong>MIP (Gurobi):</strong> 7.07 s</p></div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0">Resumen</h2>
+  <div class="kpi">
+    <div class="item blue"><div class="value">7</div><div class="label">Trabajadores</div></div>
+    <div class="item orange"><div class="value">3</div><div class="label">Vehículos usados</div></div>
+    <div class="item green"><div class="value">35.0%</div><div class="label">Eficiencia global</div></div>
+    <div class="item slate"><div class="value">75.1 km</div><div class="label">Distancia total</div></div>
+    <div class="item black"><div class="value">$75.000</div><div class="label">Costo Total</div></div>
+  </div>
+</div>
+
+<div class="card"><h2 style="margin-top:0">Mapa</h2>
+<iframe src="mapa_2025-10-27_11-07-22_M.html" width="100%" height="520" frameborder="0"></iframe></div>
+
+<div class="card">
+  <h2 style="margin-top:0">Tabla de desempeño por vehículo</h2>
+  
+<table style="width:100%; border-collapse:collapse">
+  <thead>
+    <tr>
+      <th style="border-bottom:2px solid #eee; padding:8px; text-align:center">Vehículo</th>
+      <th style="border-bottom:2px solid #eee; padding:8px; text-align:center">Capacidad</th>
+      <th style="border-bottom:2px solid #eee; padding:8px; text-align:center">Personas</th>
+      <th style="border-bottom:2px solid #eee; padding:8px; text-align:center">Eficiencia</th>
+    </tr>
+  </thead>
+  <tbody><tr><td style='text-align:center'>V146</td><td style='text-align:center'>8</td><td style='text-align:center'>4</td><td style='text-align:center'>50.0%</td></tr><tr><td style='text-align:center'>V408</td><td style='text-align:center'>8</td><td style='text-align:center'>2</td><td style='text-align:center'>25.0%</td></tr><tr><td style='text-align:center'>V480</td><td style='text-align:center'>4</td><td style='text-align:center'>1</td><td style='text-align:center'>25.0%</td></tr></tbody>
+</table>
+
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0">Tiempo por vehículo (min)</h2>
+  <img src="dashboard_2025-10-27_11-07-22_M.png" alt="Dashboard tiempos por vehículo" style="width:100%;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.06)">
+</div>
+
+
+<div class="card">
+  <h2 style="margin-top:0">Comparativa Heurística vs MIP</h2>
+  <table style="width:100%; border-collapse:collapse">
+    <thead>
+      <tr>
+        <th style="border-bottom:2px solid #eee; padding:8px; text-align:left">Métrica</th>
+        <th style="border-bottom:2px solid #eee; padding:8px; text-align:center">Heurística</th>
+        <th style="border-bottom:2px solid #eee; padding:8px; text-align:center">MIP</th>
+        <th style="border-bottom:2px solid #eee; padding:8px; text-align:center">GAP (Heur vs MIP)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="padding:8px">Vehículos usados</td>
+        <td style="padding:8px; text-align:center">3</td>
+        <td style="padding:8px; text-align:center">3</td>
+        <td style="padding:8px; text-align:center">+0.0%</td>
+      </tr>
+      <tr>
+        <td style="padding:8px">Distancia total</td>
+        <td style="padding:8px; text-align:center">77.4 km</td>
+        <td style="padding:8px; text-align:center">75.1 km</td>
+        <td style="padding:8px; text-align:center">+3.0%</td>
+      </tr>
+      <tr>
+        <td style="padding:8px">Eficiencia global</td>
+        <td style="padding:8px; text-align:center">29.2%</td>
+        <td style="padding:8px; text-align:center">35.0%</td>
+        <td style="padding:8px; text-align:center">-16.7%</td>
+      </tr>
+      <tr>
+        <td style="padding:8px">Tiempo de ejecución</td>
+        <td style="padding:8px; text-align:center">0.00 s</td>
+        <td style="padding:8px; text-align:center">7.07 s</td>
+        <td style="padding:8px; text-align:center">—</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+<div class="card"><h2 style="margin-top:0">Detalle por vehículo</h2>
+
+<div class="card" style="border-left:6px solid #1f77b4">
+<h3 style="margin:0">🚌 V146 — Grande (cap: 8)</h3>
+<p><strong>Hogares:</strong> 4 | <strong>Estaciones:</strong> VICENTE VALDES → VICUÑA MACKENNA</p>
+<p><strong>Tiempo:</strong> 38.8 min <span class='badge-ok'>OK 60 min</span> | <strong>Distancia:</strong> 20.6 km</p>
+<p><strong>Orden hogares:</strong></p><ul><li>Parada 1: QUIÑONES CAMPOS TERESA ANDREA (SANTIAGO MACLEAN  0479, SAN BERNARDO) — t: <strong>0.0 min</strong> — Metro: VICENTE VALDES</li><li>Parada 2: FELIPE GUSTAVO GUTIERREZ BALBONTIN (PUERTO GROSSE N-0859, SAN BERNARDO) — t: <strong>7.2 min</strong> — Metro: VICENTE VALDES</li><li>Parada 3: CISTERNAS BARRA JOSE MARCOS (Bartolomé Diaz 743, SAN BERNARDO) — t: <strong>11.0 min</strong> — Metro: VICUÑA MACKENNA</li><li>Parada 4: PLACENCIA CA¥IO CHRISTIAN DAVID (RIO PANGAL N-1796, SAN BERNARDO) — t: <strong>13.6 min</strong> — Metro: VICUÑA MACKENNA</li></ul>
+<p><strong>Orden metros:</strong></p><ul><li>Metro 1: <strong>VICENTE VALDES</strong> — t: <strong>36.8 min</strong></li><li>Metro 2: <strong>VICUÑA MACKENNA</strong> — t: <strong>38.8 min</strong></li></ul>
+<iframe src="mapa_V146_2025-10-27_11-07-22_M.html" width="100%" height="360" frameborder="0"></iframe>
+</div>
+<div class="card" style="border-left:6px solid #aec7e8">
+<h3 style="margin:0">🚌 V408 — Grande (cap: 8)</h3>
+<p><strong>Hogares:</strong> 2 | <strong>Estaciones:</strong> CRISTOBAL COLON → TOBALABA L1</p>
+<p><strong>Tiempo:</strong> 58.8 min <span class='badge-ok'>OK 60 min</span> | <strong>Distancia:</strong> 31.4 km</p>
+<p><strong>Orden hogares:</strong></p><ul><li>Parada 1: JARA VIDAL OLAYA (Pasaje rio Quillen 01434, Puente Alto) — t: <strong>0.0 min</strong> — Metro: TOBALABA L1</li><li>Parada 2: IAN  FRANCISCO ROJAS FARIAS (CERRO LA CAMPANA N-3302, PEÑALOLEN) — t: <strong>41.1 min</strong> — Metro: CRISTOBAL COLON</li></ul>
+<p><strong>Orden metros:</strong></p><ul><li>Metro 1: <strong>CRISTOBAL COLON</strong> — t: <strong>55.9 min</strong></li><li>Metro 2: <strong>TOBALABA L1</strong> — t: <strong>58.8 min</strong></li></ul>
+<iframe src="mapa_V408_2025-10-27_11-07-22_M.html" width="100%" height="360" frameborder="0"></iframe>
+</div>
+<div class="card" style="border-left:6px solid #ff7f0e">
+<h3 style="margin:0">🚕 V480 — Pequeño (cap: 4)</h3>
+<p><strong>Hogares:</strong> 1 | <strong>Estaciones:</strong> CAL Y CANTO</p>
+<p><strong>Tiempo:</strong> 43.8 min <span class='badge-ok'>OK 60 min</span> | <strong>Distancia:</strong> 23.2 km</p>
+<p><strong>Orden hogares:</strong></p><ul><li>Parada 1: ELOS IBARRA ROGERS IGNACIO (San expedito 02920, PUENTE ALTO) — t: <strong>0.0 min</strong> — Metro: CAL Y CANTO</li></ul>
+<p><strong>Orden metros:</strong></p><ul><li>Metro 1: <strong>CAL Y CANTO</strong> — t: <strong>43.8 min</strong></li></ul>
+<iframe src="mapa_V480_2025-10-27_11-07-22_M.html" width="100%" height="360" frameborder="0"></iframe>
+</div></div></body></html>
